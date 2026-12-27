@@ -41,8 +41,8 @@ export function ShopPage({onQuick,initialCat}){
   const options={}; Object.keys(counts).forEach(c=>options[c]=CATS[c]);
   return <StaticHtml html={pageHtml('shop')} slots={{
     filters:<FilterList options={options} counts={counts} value={cat} onChange={setCat}/>,
-    grid:<>{cat==='wearables'&&<div className="sub-filters"><p className="status"><strong>Noolu</strong> — Kids Wear is separate, age sizes up to 14 years.</p><FilterList options={NOOLU_SUBS} counts={nooluCounts} value={nooluSub} onChange={setNooluSub}/></div>}
-      <Toolbar cat={catalog} searchPlaceholder="Search sweaters, teddies, dresses…"/>
+    grid:<>{cat==='wearables'&&<div className="sub-filters"><p className="status"><strong>Noolu</strong> is adults only — Chiguru kids wear is a separate collection, age sizes up to 14 years.</p><FilterList options={NOOLU_SUBS} counts={nooluCounts} value={nooluSub} onChange={setNooluSub}/></div>}
+      <Toolbar cat={catalog} searchPlaceholder="Search sweaters, dolls, dresses…"/>
       <p className="status">Showing {catalog.slice.length} of {catalog.visible.length} pieces{cat!=='all'&&<> in <BrandText text={CATS[cat]}/>{cat==='wearables'&&nooluSub!=='all'&&<> · {NOOLU_SUBS[nooluSub]}</>}{TAGLINES[cat]&&<> — <span className="tagline">{TAGLINES[cat]}</span></>}</>}{catalog.q?` matching "${catalog.q}"`:''}.</p>
       {catalog.slice.length?<Grid items={catalog.slice} onQuick={onQuick} cols3/>
         :<div className="empty">No pieces match that search. Try another word, or clear the filters.<br/>
@@ -87,8 +87,8 @@ export function CustomPage(){
       if(!cl)return;
       if(item.includes('custom on my saree')){cl.textContent='Your saree colour & fabric';colour.placeholder="e.g. maroon silk with gold zari border — I'll send a photo";sl.textContent='Kucchu style you want';size.placeholder='e.g. fan-shaped with kundan stones, like the silver-grey design';}
       else if(item.includes('ready-made to buy')){cl.textContent='Your saree colour (to match)';colour.placeholder="e.g. pink with gold border — I'll send a photo";sl.textContent='Quantity';size.placeholder='e.g. 1 ready-made kucchu';}
-      else{cl.textContent='Colours you love';colour.placeholder='e.g. dusty pink with cream';sl.textContent='Your size';size.placeholder="e.g. M, child's age 5 years, bangle size 2.6, medium teddy";}
-      const lines=['Hi Tvishas! I want to Buy Now: '+item+'.'];
+      else{cl.textContent='Colours you love';colour.placeholder='e.g. dusty pink with cream';sl.textContent='Your size';size.placeholder="e.g. M, child's age 5 years, bangle size 2.6, medium doll";}
+      const lines=["Hi Tvisha\'s! I want to Buy Now: "+item+'.'];
       if(item.includes('custom on my saree'))lines.push('I will give my saree for custom kucchu. Please tell me how to give/send it.');
       if(val('colour'))lines.push((isKucchu?'My saree: ':'Colours: ')+val('colour'));
       lines.push((item.includes('ready-made to buy')?'Quantity: ':item.includes('custom on my saree')?'Kucchu style I want: ':'Size I need: ')+(val('size')||'___'));
@@ -98,7 +98,7 @@ export function CustomPage(){
       document.getElementById('preview').textContent=lines.join('\n');
       const msg=lines.join('\n');
       const wa=document.getElementById('waSend'); wa.href=whatsAppLink(msg); wa.target='_blank'; wa.rel='noopener noreferrer';
-      const em=document.getElementById('emailSend'); if(em)em.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent('Custom order — Tvishas Fashion')+'&body='+encodeURIComponent(msg);
+      const em=document.getElementById('emailSend'); if(em)em.href='mailto:'+ORDER_EMAIL+'?subject="+encodeURIComponent("Custom order — Tvisha\'s Fashion")+"&body='+encodeURIComponent(msg);
       const sm=document.getElementById('smsSend'); if(sm)sm.href='sms:'+ORDER_PHONE+'?&body='+encodeURIComponent(msg);
     }
     const ids=['item','colour','size','when','note']; const els=ids.map(id=>document.getElementById(id)).filter(Boolean);
@@ -117,8 +117,8 @@ export function ReviewsPage(){
     <section className="page-head"><div className="wrap">
       <p className="crumbs"><a href="#/home">Home</a> / Reviews</p>
       <h1>Reviews &amp; <em>testimonials</em></h1>
-      <p className="lede">Real words from real customers — shared with permission and approved by Tvishas
-        before publishing. Bought a piece? Leave your review below; it reaches Tvishas on WhatsApp.</p>
+      <p className="lede">Real words from real customers — shared with permission and approved by Tvisha's
+        before publishing. Bought a piece? Leave your review below; it reaches Tvisha's on WhatsApp.</p>
     </div></section>
     <section className="section"><div className="wrap">
       <div className="reviews-layout">

@@ -20,9 +20,9 @@ export function Testimonials() {
         <p className="reviews-empty-stars" aria-hidden="true">★ ★ ★ ★ ★</p>
         <h3>No reviews shared here yet</h3>
         <p>
-          Bought a handmade piece from Tvishas Fashion? Yours could be the first
+          Bought a handmade piece from Tvisha's Fashion? Yours could be the first
           review here. Reviews are published only with the customer's permission,
-          after Tvishas approves them — nothing is posted automatically.
+          after Tvisha's approves them — nothing is posted automatically.
         </p>
         <a className="btn ghost" href="#/reviews">Leave the first review</a>
       </div>
@@ -66,7 +66,7 @@ export function ReviewForm() {
     }
     setError('');
     const lines = [
-      "Hi Tvishas! I'd like to leave a review for Tvishas Fashion.",
+      "Hi Tvisha's! I'd like to leave a review for Tvisha's Fashion.",
       `Name: ${name.trim()}`,
       `Product: ${product.trim()}`,
       `Rating: ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} (${rating}/5)`,
@@ -82,7 +82,7 @@ export function ReviewForm() {
       <h3>Leave a review</h3>
       <p className="review-form-note">
         Your review opens in WhatsApp to <b>+91 821 753 2531</b> — just tap send.
-        Tvishas reads and approves every review before it appears here.
+        Tvisha's reads and approves every review before it appears here.
       </p>
       <div className="field">
         <label htmlFor="reviewName">Your name</label>
@@ -118,7 +118,7 @@ export function ReviewForm() {
       </div>
       <label className="review-consent">
         <input type="checkbox" checked={share} onChange={e => setShare(e.target.checked)} />
-        <span>Tvishas may share my review (with my first name) on this website and Instagram.</span>
+        <span>Tvisha's may share my review (with my first name) on this website and Instagram.</span>
       </label>
       {error && <p className="review-error" role="alert">{error}</p>}
       <button className="btn green review-submit" type="submit">Send review on WhatsApp</button>
@@ -135,7 +135,7 @@ export function ReviewsSection() {
             <p className="eyebrow">Reviews</p>
             <h2>Reviews &amp; <em>testimonials</em></h2>
             <p className="lede">
-              Real words from real customers — shared with permission, approved by Tvishas.
+              Real words from real customers — shared with permission, approved by Tvisha's.
             </p>
           </div>
           <a className="view-all" href="#/reviews">All reviews →</a>
