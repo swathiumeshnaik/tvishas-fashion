@@ -74,7 +74,7 @@ export function cardNote(p){
   return 'Made to order · your size & colours'+(p.size?' · shown: '+p.size:'');
 }
 export function cardCat(p){
-  if(p.cat==='chini')return 'Chini mini · '+CHINI_SUBS[p.sub];
+  if(p.cat==='chini')return 'Chini mini · '+(CHINI_SUBS[p.sub]||'small things');
   if(p.cat==='saree')return 'Seregu · saree kucchu';
   if(p.cat==='silk')return 'Reshme · '+SILK_SUBS[silkSub(p)];
   if(p.cat==='toys')return 'Chinni · toys & teddies';
